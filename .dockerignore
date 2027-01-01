@@ -1,0 +1,8 @@
+# Only these go into the image
+*
+!app
+!scripts
+!migrations
+!alembic.ini
+!requirements.txt
+**/__pycache__

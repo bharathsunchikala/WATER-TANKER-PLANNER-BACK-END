@@ -1,0 +1,71 @@
+# Everything on one server. Start it with: docker compose up --detach --build
+# The settings come from the file .env. Copy .env.example to make one.
+
+services:
+  caddy: # the only part that the internet can reach; it also gets the HTTPS certificate
+    image: caddy:2.11
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-http://localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on:
+      app: { condition: service_healthy }
+
+  app:
+    build:
+      context: .
+      target: api
+    image: water-tanker-planner
+    restart: unless-stopped
+    environment: &settings
+      DATABASE_URL: postgresql://planner:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db/planner
+      SITE_ADDRESS: ${SITE_ADDRESS:-http://localhost}
+      OWNER_EMAIL: ${OWNER_EMAIL:-}
+      WATER_TANKER_PLANNER_LLM_KEY: ${WATER_TANKER_PLANNER_LLM_KEY:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      WHATSAPP_KEY: ${WHATSAPP_KEY:-}
+      WHATSAPP_KEY_ENDS: ${WHATSAPP_KEY_ENDS:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      MAIL_SERVER: ${MAIL_SERVER:-}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SENDER: ${MAIL_SENDER:-}
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  hourly: # sends the alerts
+    image: water-tanker-planner
+    command: ["python", "-m", "app.hourly"]
+    restart: unless-stopped
+    environment: *settings
+    depends_on:
+      app: { condition: service_healthy }
+
+  db:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: planner
+      POSTGRES_DB: planner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "--username", "planner"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  certificates:
+  database:

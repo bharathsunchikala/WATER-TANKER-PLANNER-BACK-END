@@ -1,0 +1,337 @@
+text,intent,language,split
+book a water tanker,book_tanker,en,train
+please book a water tanker,book_tanker,en,train
+order tanker now,book_tanker,en,train
+please order tanker now,book_tanker,en,train
+need 5000 litres tanker,book_tanker,en,train
+please need 5000 litres tanker,book_tanker,en,train
+send water truck,book_tanker,en,train
+please send water truck,book_tanker,en,train
+book tanker urgently,book_tanker,en,train
+please book tanker urgently,book_tanker,en,train
+tanker book karo,book_tanker,hi,train
+कृपया tanker book karo,book_tanker,hi,train
+pani ka tanker chahiye,book_tanker,hi,train
+कृपया pani ka tanker chahiye,book_tanker,hi,train
+टैंकर बुक करो,book_tanker,hi,train
+कृपया टैंकर बुक करो,book_tanker,hi,train
+पानी का टैंकर मंगाओ,book_tanker,hi,train
+कृपया पानी का टैंकर मंगाओ,book_tanker,hi,train
+टैंकर चाहिए,book_tanker,hi,train
+कृपया टैंकर चाहिए,book_tanker,hi,train
+ట్యాంకర్ బుక్ చేయండి,book_tanker,te,train
+దయచేసి ట్యాంకర్ బుక్ చేయండి,book_tanker,te,train
+నీటి ట్యాంకర్ కావాలి,book_tanker,te,train
+దయచేసి నీటి ట్యాంకర్ కావాలి,book_tanker,te,train
+tanker kavali,book_tanker,te,train
+దయచేసి tanker kavali,book_tanker,te,train
+tanker book cheyyi,book_tanker,te,train
+దయచేసి tanker book cheyyi,book_tanker,te,train
+ట్యాంకర్ పంపండి,book_tanker,te,train
+దయచేసి ట్యాంకర్ పంపండి,book_tanker,te,train
+check water level,check_water_level,en,train
+please check water level,check_water_level,en,train
+how much water is left,check_water_level,en,train
+please how much water is left,check_water_level,en,train
+water level now,check_water_level,en,train
+please water level now,check_water_level,en,train
+tank level,check_water_level,en,train
+please tank level,check_water_level,en,train
+remaining water,check_water_level,en,train
+please remaining water,check_water_level,en,train
+how full is the tank,check_water_level,en,train
+please how full is the tank,check_water_level,en,train
+kitna pani hai,check_water_level,hi,train
+कृपया kitna pani hai,check_water_level,hi,train
+pani kitna bacha hai,check_water_level,hi,train
+कृपया pani kitna bacha hai,check_water_level,hi,train
+कितना पानी बचा है,check_water_level,hi,train
+कृपया कितना पानी बचा है,check_water_level,hi,train
+पानी का स्तर बताओ,check_water_level,hi,train
+कृपया पानी का स्तर बताओ,check_water_level,hi,train
+टंकी में कितना पानी है,check_water_level,hi,train
+कृपया टंकी में कितना पानी है,check_water_level,hi,train
+నీళ్లు ఎంత ఉన్నాయి,check_water_level,te,train
+దయచేసి నీళ్లు ఎంత ఉన్నాయి,check_water_level,te,train
+నీరు ఎంత మిగిలింది,check_water_level,te,train
+దయచేసి నీరు ఎంత మిగిలింది,check_water_level,te,train
+నీటి స్థాయి,check_water_level,te,train
+దయచేసి నీటి స్థాయి,check_water_level,te,train
+neellu entha unnayi,check_water_level,te,train
+దయచేసి neellu entha unnayi,check_water_level,te,train
+water entha undi,check_water_level,te,train
+దయచేసి water entha undi,check_water_level,te,train
+how long will water last,check_remaining_time,en,train
+please how long will water last,check_remaining_time,en,train
+time remaining,check_remaining_time,en,train
+please time remaining,check_remaining_time,en,train
+how many hours left,check_remaining_time,en,train
+please how many hours left,check_remaining_time,en,train
+when will water run out,check_remaining_time,en,train
+please when will water run out,check_remaining_time,en,train
+water shortage time,check_remaining_time,en,train
+please water shortage time,check_remaining_time,en,train
+kitna time bacha hai,check_remaining_time,hi,train
+कृपया kitna time bacha hai,check_remaining_time,hi,train
+pani kab khatam hoga,check_remaining_time,hi,train
+कृपया pani kab khatam hoga,check_remaining_time,hi,train
+कितना समय बचा है,check_remaining_time,hi,train
+कृपया कितना समय बचा है,check_remaining_time,hi,train
+पानी कब खत्म होगा,check_remaining_time,hi,train
+कृपया पानी कब खत्म होगा,check_remaining_time,hi,train
+कितने घंटे बचे हैं,check_remaining_time,hi,train
+कृपया कितने घंटे बचे हैं,check_remaining_time,hi,train
+ఎంత సమయం ఉంది,check_remaining_time,te,train
+దయచేసి ఎంత సమయం ఉంది,check_remaining_time,te,train
+నీళ్లు ఎప్పుడు అయిపోతాయి,check_remaining_time,te,train
+దయచేసి నీళ్లు ఎప్పుడు అయిపోతాయి,check_remaining_time,te,train
+ఇంకా ఎన్ని గంటలు,check_remaining_time,te,train
+దయచేసి ఇంకా ఎన్ని గంటలు,check_remaining_time,te,train
+entha sepu,check_remaining_time,te,train
+దయచేసి entha sepu,check_remaining_time,te,train
+enni gantalu,check_remaining_time,te,train
+దయచేసి enni gantalu,check_remaining_time,te,train
+compare prices,compare_prices,en,train
+please compare prices,compare_prices,en,train
+compare tanker costs,compare_prices,en,train
+please compare tanker costs,compare_prices,en,train
+show quotes,compare_prices,en,train
+please show quotes,compare_prices,en,train
+cheapest tanker,compare_prices,en,train
+please cheapest tanker,compare_prices,en,train
+tanker price,compare_prices,en,train
+please tanker price,compare_prices,en,train
+what is the cost,compare_prices,en,train
+please what is the cost,compare_prices,en,train
+tanker rates,compare_prices,en,train
+please tanker rates,compare_prices,en,train
+tanker ka daam,compare_prices,en,train
+please tanker ka daam,compare_prices,en,train
+kitne paise,compare_prices,en,train
+please kitne paise,compare_prices,en,train
+टैंकर का दाम,compare_prices,hi,train
+कृपया टैंकर का दाम,compare_prices,hi,train
+कीमत बताओ,compare_prices,hi,train
+कृपया कीमत बताओ,compare_prices,hi,train
+सस्ता टैंकर,compare_prices,hi,train
+कृपया सस्ता टैंकर,compare_prices,hi,train
+भाव तुलना करो,compare_prices,hi,train
+कृपया भाव तुलना करो,compare_prices,hi,train
+ధరలు పోల్చండి,compare_prices,te,train
+దయచేసి ధరలు పోల్చండి,compare_prices,te,train
+ట్యాంకర్ ధర ఎంత,compare_prices,te,train
+దయచేసి ట్యాంకర్ ధర ఎంత,compare_prices,te,train
+చౌక ట్యాంకర్,compare_prices,te,train
+దయచేసి చౌక ట్యాంకర్,compare_prices,te,train
+tanker rate entha,compare_prices,te,train
+దయచేసి tanker rate entha,compare_prices,te,train
+track booking,track_booking,en,train
+please track booking,track_booking,en,train
+where is my tanker,track_booking,en,train
+please where is my tanker,track_booking,en,train
+track my order,track_booking,en,train
+please track my order,track_booking,en,train
+booking status,track_booking,en,train
+please booking status,track_booking,en,train
+delivery status,track_booking,en,train
+please delivery status,track_booking,en,train
+tanker arrival,track_booking,en,train
+please tanker arrival,track_booking,en,train
+tanker kaha hai,track_booking,hi,train
+कृपया tanker kaha hai,track_booking,hi,train
+टैंकर कहाँ है,track_booking,hi,train
+कृपया टैंकर कहाँ है,track_booking,hi,train
+बुकिंग की स्थिति,track_booking,hi,train
+कृपया बुकिंग की स्थिति,track_booking,hi,train
+टैंकर कब आएगा,track_booking,hi,train
+कृपया टैंकर कब आएगा,track_booking,hi,train
+ట్యాంకర్ ఎక్కడ ఉంది,track_booking,te,train
+దయచేసి ట్యాంకర్ ఎక్కడ ఉంది,track_booking,te,train
+బుకింగ్ స్థితి,track_booking,te,train
+దయచేసి బుకింగ్ స్థితి,track_booking,te,train
+ఎప్పుడు వస్తుంది ట్యాంకర్,track_booking,te,train
+దయచేసి ఎప్పుడు వస్తుంది ట్యాంకర్,track_booking,te,train
+tanker ekkada,track_booking,te,train
+దయచేసి tanker ekkada,track_booking,te,train
+tanker eppudu vastundi,track_booking,en,train
+please tanker eppudu vastundi,track_booking,en,train
+tank is half full,report_water_level,en,train
+please tank is half full,report_water_level,en,train
+water level is 50%,report_water_level,en,train
+please water level is 50%,report_water_level,en,train
+tank at 25 percent,report_water_level,en,train
+please tank at 25 percent,report_water_level,en,train
+tank has 5000 litres,report_water_level,en,train
+please tank has 5000 litres,report_water_level,en,train
+report water level,report_water_level,en,train
+please report water level,report_water_level,en,train
+tank full,report_water_level,en,train
+please tank full,report_water_level,en,train
+tank empty,report_water_level,en,train
+please tank empty,report_water_level,en,train
+tank aadha hai,report_water_level,hi,train
+कृपया tank aadha hai,report_water_level,hi,train
+टंकी आधी भरी है,report_water_level,hi,train
+कृपया टंकी आधी भरी है,report_water_level,hi,train
+टंकी खाली है,report_water_level,hi,train
+कृपया टंकी खाली है,report_water_level,hi,train
+टंकी में 50 प्रतिशत पानी है,report_water_level,hi,train
+कृपया टंकी में 50 प्रतिशत पानी है,report_water_level,hi,train
+ట్యాంక్ సగం ఉంది,report_water_level,te,train
+దయచేసి ట్యాంక్ సగం ఉంది,report_water_level,te,train
+ట్యాంక్ ఖాళీ,report_water_level,te,train
+దయచేసి ట్యాంక్ ఖాళీ,report_water_level,te,train
+నీళ్లు 50 శాతం ఉన్నాయి,report_water_level,te,train
+దయచేసి నీళ్లు 50 శాతం ఉన్నాయి,report_water_level,te,train
+tank lo 3000 litres,report_water_level,te,train
+దయచేసి tank lo 3000 litres,report_water_level,te,train
+cancel request,cancel_request,en,train
+please cancel request,cancel_request,en,train
+cancel booking,cancel_request,en,train
+please cancel booking,cancel_request,en,train
+stop the order,cancel_request,en,train
+please stop the order,cancel_request,en,train
+cancel tanker,cancel_request,en,train
+please cancel tanker,cancel_request,en,train
+cancel my order,cancel_request,en,train
+please cancel my order,cancel_request,en,train
+cancel karo,cancel_request,hi,train
+कृपया cancel karo,cancel_request,hi,train
+booking hatao,cancel_request,en,train
+please booking hatao,cancel_request,en,train
+बुकिंग रद्द करो,cancel_request,hi,train
+कृपया बुकिंग रद्द करो,cancel_request,hi,train
+टैंकर कैंसल करो,cancel_request,hi,train
+कृपया टैंकर कैंसल करो,cancel_request,hi,train
+ऑर्डर रद्द,cancel_request,hi,train
+कृपया ऑर्डर रद्द,cancel_request,hi,train
+రద్దు చేయండి,cancel_request,te,train
+దయచేసి రద్దు చేయండి,cancel_request,te,train
+బుకింగ్ రద్దు,cancel_request,te,train
+దయచేసి బుకింగ్ రద్దు,cancel_request,te,train
+ట్యాంకర్ క్యాన్సిల్,cancel_request,te,train
+దయచేసి ట్యాంకర్ క్యాన్సిల్,cancel_request,te,train
+cancel cheyyi,cancel_request,te,train
+దయచేసి cancel cheyyi,cancel_request,te,train
+check consumption,check_consumption,en,train
+please check consumption,check_consumption,en,train
+water usage,check_consumption,en,train
+please water usage,check_consumption,en,train
+daily consumption,check_consumption,en,train
+please daily consumption,check_consumption,en,train
+how much water did we use,check_consumption,en,train
+please how much water did we use,check_consumption,en,train
+show usage today,check_consumption,en,train
+please show usage today,check_consumption,en,train
+water used,check_consumption,en,train
+please water used,check_consumption,en,train
+pani ka istemal,check_consumption,hi,train
+कृपया pani ka istemal,check_consumption,hi,train
+पानी की खपत,check_consumption,hi,train
+कृपया पानी की खपत,check_consumption,hi,train
+कितना पानी इस्तेमाल हुआ,check_consumption,hi,train
+कृपया कितना पानी इस्तेमाल हुआ,check_consumption,hi,train
+पानी कितना खर्च हुआ,check_consumption,hi,train
+कृपया पानी कितना खर्च हुआ,check_consumption,hi,train
+నీటి వినియోగం,check_consumption,te,train
+దయచేసి నీటి వినియోగం,check_consumption,te,train
+ఎంత నీరు వాడాము,check_consumption,te,train
+దయచేసి ఎంత నీరు వాడాము,check_consumption,te,train
+neellu entha vadam,check_consumption,te,train
+దయచేసి neellu entha vadam,check_consumption,te,train
+usage chupinchu,check_consumption,te,train
+దయచేసి usage chupinchu,check_consumption,te,train
+report leakage,report_leakage,en,train
+please report leakage,report_leakage,en,train
+water leak,report_leakage,en,train
+please water leak,report_leakage,en,train
+pipe leaking,report_leakage,en,train
+please pipe leaking,report_leakage,en,train
+water loss,report_leakage,en,train
+please water loss,report_leakage,en,train
+suspected leak,report_leakage,en,train
+please suspected leak,report_leakage,en,train
+tank leakage,report_leakage,en,train
+please tank leakage,report_leakage,en,train
+pani leak ho raha,report_leakage,hi,train
+कृपया pani leak ho raha,report_leakage,hi,train
+पानी लीक हो रहा है,report_leakage,hi,train
+कृपया पानी लीक हो रहा है,report_leakage,hi,train
+पाइप में रिसाव,report_leakage,hi,train
+कृपया पाइप में रिसाव,report_leakage,hi,train
+पानी बह रहा है,report_leakage,hi,train
+कृपया पानी बह रहा है,report_leakage,hi,train
+నీరు లీక్ అవుతోంది,report_leakage,te,train
+దయచేసి నీరు లీక్ అవుతోంది,report_leakage,te,train
+పైపు లీకేజీ,report_leakage,te,train
+దయచేసి పైపు లీకేజీ,report_leakage,te,train
+నీళ్లు కారుతున్నాయి,report_leakage,te,train
+దయచేసి నీళ్లు కారుతున్నాయి,report_leakage,te,train
+neellu leak avutunnayi,report_leakage,te,train
+దయచేసి neellu leak avutunnayi,report_leakage,te,train
+hello,unknown,en,train
+please hello,unknown,en,train
+pizza order,unknown,en,train
+please pizza order,unknown,en,train
+book a taxi,unknown,en,train
+please book a taxi,unknown,en,train
+book a ticket,unknown,en,train
+please book a ticket,unknown,en,train
+play music,unknown,en,train
+please play music,unknown,en,train
+weather today,unknown,en,train
+please weather today,unknown,en,train
+tell me a joke,unknown,en,train
+please tell me a joke,unknown,en,train
+what time is it,unknown,en,train
+please what time is it,unknown,en,train
+book flight,unknown,en,train
+please book flight,unknown,en,train
+hi,unknown,en,train
+please hi,unknown,en,train
+how are you,unknown,en,train
+please how are you,unknown,en,train
+नमस्ते,unknown,hi,train
+कृपया नमस्ते,unknown,hi,train
+गाना बजाओ,unknown,hi,train
+कृपया गाना बजाओ,unknown,hi,train
+मौसम,unknown,hi,train
+कृपया मौसम,unknown,hi,train
+హలో,unknown,te,train
+దయచేసి హలో,unknown,te,train
+సినిమా టికెట్,unknown,te,train
+దయచేసి సినిమా టికెట్,unknown,te,train
+పాట పాడు,unknown,te,train
+దయచేసి పాట పాడు,unknown,te,train
+thank you,unknown,en,train
+please thank you,unknown,en,train
+can you order a tanker,book_tanker,en,test
+जल्दी टैंकर भेजो,book_tanker,hi,test
+నీళ్ల ట్యాంకర్ బుక్ చెయ్యి,book_tanker,te,test
+show me the tank level,check_water_level,en,test
+पानी कितना बचा,check_water_level,hi,test
+ఎంత నీరు ఉంది,check_water_level,te,test
+hours of water remaining,check_remaining_time,en,test
+पानी कितने घंटे चलेगा,check_remaining_time,hi,test
+ఎంత సేపు వస్తాయి నీళ్లు,check_remaining_time,te,test
+list tanker prices,compare_prices,en,test
+टैंकर की कीमत क्या है,compare_prices,hi,test
+ధర చూపించు,compare_prices,te,test
+track my delivery,track_booking,en,test
+मेरी बुकिंग कहाँ है,track_booking,hi,test
+ట్యాంకర్ ఎక్కడికి వచ్చింది,track_booking,te,test
+level is at 45%,report_water_level,en,test
+टंकी आधी है,report_water_level,hi,test
+ట్యాంక్ 40 శాతం నిండింది,report_water_level,te,test
+cancel my tanker request,cancel_request,en,test
+मेरी बुकिंग रद्द करें,cancel_request,hi,test
+ఆర్డర్ రద్దు చేయి,cancel_request,te,test
+yesterday water consumption,check_consumption,en,test
+आज की खपत बताओ,check_consumption,hi,test
+ఈ రోజు వినియోగం ఎంత,check_consumption,te,test
+there is a leaking tank,report_leakage,en,test
+टंकी में रिसाव है,report_leakage,hi,test
+లీకేజీ ఉంది,report_leakage,te,test
+order pizza now,unknown,en,test
+बस टिकट बुक करो,unknown,hi,test
+వాతావరణం చెప్పు,unknown,te,test

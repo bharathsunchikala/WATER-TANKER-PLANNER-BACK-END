@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "selected_model": "gradient_boosting",
+  "sample_counts": {
+    "train": 12264,
+    "validation": 2628,
+    "test": 2628
+  },
+  "validation": {
+    "historical_mean": {
+      "mae_litres": 219.07590877409328,
+      "rmse_litres": 266.63509684274516,
+      "r2": -0.0015683276438478444
+    },
+    "linear_regression": {
+      "mae_litres": 87.27673094550522,
+      "rmse_litres": 124.29265878120817,
+      "r2": 0.7823609056569123
+    },
+    "random_forest": {
+      "mae_litres": 54.622589192555964,
+      "rmse_litres": 90.29981003466845,
+      "r2": 0.8851265599322429
+    },
+    "gradient_boosting": {
+      "mae_litres": 54.387054731806664,
+      "rmse_litres": 89.85378121311406,
+      "r2": 0.8862585739385982
+    }
+  },
+  "test": {
+    "mae_litres": 54.35190532632985,
+    "rmse_litres": 95.70368000751664,
+    "r2": 0.8535386825886927
+  },
+  "nlp": {
+    "train_count": 306,
+    "test_count": 30,
+    "rules_accuracy": 0.8666666666666667,
+    "classifier_accuracy": 0.8333333333333334
+  }
+}

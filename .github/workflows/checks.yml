@@ -1,0 +1,55 @@
+name: Backend checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: planner
+          POSTGRES_PASSWORD: only-for-this-test
+          POSTGRES_DB: planner_test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://planner:only-for-this-test@localhost/planner_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -ra
+
+  whole-server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the API, worker, proxy and database
+        run: |
+          sed "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=only-for-this-test/" .env.example > .env
+          docker compose -f compose.yml up --detach --build --wait --wait-timeout 180
+      - name: Check the database and demo API
+        run: |
+          curl --fail --silent http://localhost/api/health | grep '"database":true'
+          curl --fail --silent --json '{"text": "sump lo 4 feet neellu unnayi"}' http://localhost/api/try/message | grep "4 feet of water"
+          docker compose -f compose.yml exec app python -m app.setup_building --name Test --label "only a test" --litres 10000 --depth 6 --flats 10
+      - if: failure()
+        run: docker compose -f compose.yml logs
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the whole history, because an old commit can hold a secret too
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git --redact --verbose /repo

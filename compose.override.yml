@@ -1,0 +1,7 @@
+# Include the website for a normal docker compose up.
+services:
+  app:
+    build:
+      target: fullstack
+      additional_contexts:
+        frontend: "${FRONTEND_DIR:-../water tanker planner #frontend}"

@@ -1,0 +1,14 @@
+# Secrets: only the empty example file may be committed
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+data/*.sqlite*
+data/*.joblib
+data/*.tmp
+data/synthetic_hourly.csv
+.ruff_cache/
