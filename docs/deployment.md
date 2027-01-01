@@ -42,6 +42,12 @@ docker run --rm -v jalmitra-data:/srv/data jalmitra-api python -m app.ml.train_m
 
 The repository's Compose and fullstack targets run the original NeeruCast service. Use the standalone stage for JalMitra. Keep a single Uvicorn worker for this SQLite demo. Stop the process before backing up the database. The first launch migrates the schema automatically. Read [database notes](database.md) before changing engines.
 
+## Serving the portfolio
+
+Use the frontend repository with Node 24. Run `npm ci`, then `VITE_DATA_MODE=api VITE_API_BASE_URL=/ npm run build` in a POSIX shell. Set `FRONTEND_DIR` to the absolute folder **containing** `dist` before starting Uvicorn. The JalMitra Docker image is API-only unless you mount that directory into the container. For example, add `-v /absolute/frontend/dist:/srv/frontend/dist:ro` to the run command. Test a direct refresh at `/track` and check `/api/v1/health`.
+
+For public hosting, serve the frontend at the site root over HTTPS. Route only `/api/v1/` to the single API worker behind a rate-limited proxy with request size limits. Keep SPA fallback rules after the API route. Persist writable model and SQLite files. For separate domains, build the frontend with the HTTPS API origin in `VITE_API_BASE_URL` and list the exact frontend origin (including any port) in `JALMITRA_ORIGINS`. The default CORS allowlist is for local development. The independent `mock` build can be published without any backend.
+
 ## Limits
 
 This is a local portfolio demo. Keep tokens out of logs and URLs. No supplier, payment processor, speech API or physical device is contacted by v1. The supplier role is simulated by a second credential issued to the same visitor. Before exposing the service publicly, add real identity and permissions, HTTPS, request limits, monitored cleanup, backups and operational review. A browser speech service may have its own network and privacy requirements.

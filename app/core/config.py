@@ -12,7 +12,7 @@ load_dotenv(ROOT / ".env")
 class Settings:
     url: str = os.getenv("JALMITRA_DATABASE_URL", "sqlite:///data/jalmitra.sqlite3")
     origins: tuple = tuple(
-        s.strip()
+        s.strip().rstrip("/")
         for s in os.getenv("JALMITRA_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
         if s.strip()
     )

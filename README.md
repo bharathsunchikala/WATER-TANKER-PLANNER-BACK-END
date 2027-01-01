@@ -60,4 +60,4 @@ The v1 suite runs on temporary SQLite databases. Legacy PostgreSQL tests skip wi
 | `app/db/`, `app/models/`, `app/repositories/`, `migrations/` | SQLAlchemy sessions, stored records, scoped queries and Alembic |
 | `app/ml/`, `scripts/`, `data/` | Features, training, inference, synthetic examples and metrics |
 
-The existing [NeeruCast project](NEERUCAST.md) retains its original entry point, Docker Compose targets and PostgreSQL schema. JalMitra mounts its local browser demo routes with external integrations disabled. The sibling website still uses mock data for JalMitra screens. The [integration guide](docs/frontend.md) maps those screens to v1.
+The existing [NeeruCast project](NEERUCAST.md) retains its original entry point, Docker Compose targets and PostgreSQL schema. JalMitra mounts its local browser demo routes with external integrations disabled. The sibling website uses v1 for JalMitra when built with `VITE_DATA_MODE=api`. See the [integration guide](docs/frontend.md) for mock, connected and legacy modes.

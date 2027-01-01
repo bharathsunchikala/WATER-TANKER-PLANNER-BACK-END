@@ -53,7 +53,8 @@ def interpret(models, command):
     qty = re.search(r"(?<![\d.-])(\d+)\s*(?:l(?:itre|iter|tr)?s?\b|लीटर|లీట)", text)
     pct = re.search(r"(?<![\d.-])(\d+)\s*(?:%|percent|प्रतिशत|శాతం)", text)
     half = re.search("half|aadha|आधी|సగం", text)
-    percent = int(pct[1]) if pct else (50 if half else None)
+    quarter = re.search(r"\bquarter\b|चौथाई|పావు", text)
+    percent = int(pct[1]) if pct else (50 if half else 25 if quarter else None)
     litres = int(qty[1]) if qty else None
     if (percent is not None and percent > 100) or (litres is not None and not 0 < litres <= 20000):
         intent, percent, litres = "unknown", None, None

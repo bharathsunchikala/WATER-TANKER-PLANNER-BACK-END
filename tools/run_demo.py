@@ -1,6 +1,7 @@
 """Build and run a private demo with no database, credentials or external services."""
 
 import argparse
+import os
 import shutil
 import subprocess
 
@@ -23,7 +24,8 @@ def main():
             parser.error("Install Node.js with npm first.")
         if not (FRONTEND / "node_modules").exists():
             subprocess.run([npm, "ci"], cwd=FRONTEND, check=True)
-        subprocess.run([npm, "run", "build"], cwd=FRONTEND, check=True)
+        env = dict(os.environ, VITE_DATA_MODE="legacy", VITE_API_BASE_URL="/")
+        subprocess.run([npm, "run", "build"], cwd=FRONTEND, check=True, env=env)
     if not (WEBSITE / "index.html").is_file():
         parser.error("Website missing. Run without --skip-build.")
     uvicorn.run(create_app(Settings()), host="127.0.0.1", port=args.port, access_log=False)

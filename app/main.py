@@ -50,6 +50,13 @@ def create_app(settings=None):
         response = await call_next(request)
         if request.url.path.startswith("/api/v1/"):
             response.headers["Cache-Control"] = "no-store"
+        elif response.status_code == 304 or response.headers.get("content-type", "").startswith("text/html"):
+            # Radix injects a style element to lock scrolling while a dialog is open.
+            policy = response.headers.get("Content-Security-Policy")
+            if policy:
+                response.headers["Content-Security-Policy"] = (
+                    policy + "; style-src-elem 'self' 'unsafe-inline'"
+                )
         return response
 
     @api.exception_handler(DemoError)

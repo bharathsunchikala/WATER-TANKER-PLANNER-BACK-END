@@ -18,7 +18,7 @@ RUN npm ci
 COPY --from=frontend /src ./src
 COPY --from=frontend /public ./public
 COPY --from=frontend /index.html /tsconfig.json /vite.config.ts ./
-RUN npm run build
+RUN VITE_DATA_MODE=legacy VITE_API_BASE_URL=/ npm run build
 
 FROM api AS fullstack
 COPY --from=website /frontend/dist /srv/frontend/dist

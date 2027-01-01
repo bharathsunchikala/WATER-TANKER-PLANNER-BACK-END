@@ -7,7 +7,7 @@ import json
 import os
 import re
 from dataclasses import asdict
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request, Response
@@ -127,7 +127,7 @@ def demo_answer(demo, language, now):
 
 
 def utc_now():
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def create_app(settings=None, clock=utc_now, ask_ai=None, whatsapp=None, mail=None, read_voice=None):
@@ -285,6 +285,13 @@ def serve_website(app):
     def private_page():
         return FileResponse(WEBSITE / "index.html", headers={"X-Robots-Tag": "noindex"})
 
+    @app.get("/book")
+    @app.get("/track")
+    @app.get("/history")
+    @app.get("/voice")
+    @app.get("/sim")
+    @app.get("/explore")
+    @app.get("/about")
     @app.get("/accuracy")
     @app.get("/demo/committee")
     @app.get("/tankers")

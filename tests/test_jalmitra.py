@@ -35,7 +35,7 @@ def auth(tokens):
 
 @pytest.fixture
 def client(tmp_path):
-    api = create_app(Settings(url="sqlite:///" + (tmp_path / "test.db").as_posix()))
+    api = create_app(Settings(url="sqlite:///" + (tmp_path / "nested" / "test.db").as_posix()))
     with TestClient(api) as c:
         tokens = new(c)
         c.headers.update(auth(tokens))
@@ -74,6 +74,32 @@ def test_database_contract_and_health(client):
         BOOK, headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST"}
     )
     assert cors.headers["access-control-allow-origin"] == "http://localhost:5173"
+    preflight = client.options(
+        BOOK + "/abc/status",
+        headers={
+            "Origin": "http://127.0.0.1:5173",
+            "Access-Control-Request-Method": "PATCH",
+            "Access-Control-Request-Headers": "Authorization,Content-Type,X-Supplier-Token,Idempotency-Key",
+        },
+    )
+    assert preflight.status_code == 200
+    assert preflight.headers["access-control-allow-origin"] == "http://127.0.0.1:5173"
+
+
+def test_spa_routes_and_cached_policy(tmp_path, monkeypatch):
+    (tmp_path / "index.html").write_text("<title>JalMitra</title>", encoding="utf-8")
+    monkeypatch.setattr("app.api.WEBSITE", tmp_path)
+    with TestClient(create_app(Settings(url="sqlite:///:memory:"))) as c:
+        first = c.get("/")
+        assert first.status_code == 200
+        policy = first.headers["content-security-policy"]
+        assert "style-src-elem 'self'" in policy
+        cached = c.get("/", headers={"If-None-Match": first.headers["etag"]})
+        assert cached.status_code == 304
+        assert cached.headers["content-security-policy"] == policy
+        for path in ("book", "track", "history", "voice", "sim", "explore", "about"):
+            assert c.get("/" + path).text == first.text
+        assert c.get(API + "/missing").status_code == 404
 
 
 def test_seed_and_forecast(client):
@@ -259,6 +285,7 @@ def test_night_and_statistical_alerts(client):
     "phrase,intent,lang",
     [
         ("book a 5,000 litre water tanker urgently", "book_tanker", "en"),
+        ("సంపులో పావు వంతు నీళ్లు ఉన్నాయి", "report_water_level", "te"),
         ("ట్యాంకర్ బుక్ చేయండి", "book_tanker", "te"),
         ("टैंकर बुक करो", "book_tanker", "hi"),
         ("tanker book karo", "book_tanker", "hi"),
@@ -282,6 +309,8 @@ def test_intents(client, phrase, intent, lang):
     if "5,000" in phrase:
         assert result["entities"]["quantity_litres"] == 5000
         assert result["entities"]["urgency"] == "urgent"
+    if "పావు" in phrase:
+        assert result["entities"]["water_percentage"] == 25
     if "आधी" in phrase:
         assert result["entities"]["water_percentage"] == 50
     assert result["localized_response"] and 0 <= result["confidence"] <= 1
